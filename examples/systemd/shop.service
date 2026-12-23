@@ -1,0 +1,15 @@
+# /etc/systemd/system/shop.service
+[Unit]
+Description=Shop
+After=network.target
+
+[Service]
+User=shop
+WorkingDirectory=/srv/shop/current
+EnvironmentFile=/etc/deployer/env/prod
+Environment=PORT=8080
+ExecStart=/srv/shop/current/ops/start.sh
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

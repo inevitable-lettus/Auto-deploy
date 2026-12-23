@@ -1,6 +1,7 @@
 # Planning the open source version
 
-Nothing is built yet, and the architecture is still to be designed.
+This is the plan from before the tool was built, kept for its reasons. [CONFIG.md](CONFIG.md) describes the tool itself.
+It was written in Go, not bash, because it needs layered settings and real version numbers.
 
 ## Requirements
 

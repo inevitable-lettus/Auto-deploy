@@ -1,0 +1,8 @@
+# The same file runs the live copy and the candidate. The project name keeps them apart.
+services:
+  web:
+    image: shop:${DEPLOYER_VERSION}
+    restart: unless-stopped
+    env_file: ${DEPLOYER_ENV_FILE}
+    ports:
+      - "127.0.0.1:${DEPLOYER_PORT}:8080"

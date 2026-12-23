@@ -1,2 +1,8 @@
 # Private copy of the original deployer. Never commit it.
 /reference/
+
+# Real settings belong in /etc/deployer on the server, never here.
+/deployer.toml
+
+/deployer
+/dist/
