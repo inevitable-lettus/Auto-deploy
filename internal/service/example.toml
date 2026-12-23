@@ -1,0 +1,50 @@
+# Settings for all environments on this server.
+#
+# A value in [environments.<name>] wins over its group, and a group wins over [defaults].
+# {env} becomes the environment's name in any text.
+# See the final result with: deployer config show prod
+
+[defaults]
+repo = "https://github.com/example/shop.git"
+branch = "main"
+tags = "v{version}-{env}"          # v1.4.0-prod deploys to prod; every other tag is ignored
+poll_every = "15m"
+
+# Releases must be signed by a key in this file.
+[defaults.trust]
+signed_tags = true
+allowed_signers = "/etc/deployer/allowed_signers"
+
+# Your project's own programs. They run in the release's folder, without a shell.
+[defaults.commands]
+build = ["./ops/build.sh"]
+candidate_start = ["./ops/candidate.sh", "start"]   # a second copy, to test before going live
+candidate_stop = ["./ops/candidate.sh", "stop"]
+deploy = ["./ops/deploy.sh"]
+
+[defaults.health]
+url = "http://127.0.0.1:{port}/healthz"
+
+# A private repository needs a read-only token:
+# [defaults.git]
+# token = { file = "/etc/deployer/secrets/git-token" }
+
+# An alert when this server goes silent. Also: "betterstack" and "custom".
+# [[defaults.heartbeat]]
+# service = "healthchecks"
+# url = { file = "/etc/deployer/secrets/{env}-heartbeat" }
+
+# A GitHub issue for every failure:
+# [defaults.github]
+# issues = true
+# repo = "example/shop"
+# token = { file = "/etc/deployer/secrets/github-issues-token" }
+
+[environments.prod]
+live = { port = 8080, env_file = "/etc/deployer/env/prod" }
+candidate = { port = 8081, env_file = "/etc/deployer/env/prod-candidate" }   # use a TEST database here
+
+# [environments.staging]
+# poll_every = "2m"
+# live = { port = 8090, env_file = "/etc/deployer/env/staging" }
+# candidate = { port = 8091, env_file = "/etc/deployer/env/staging-candidate" }
